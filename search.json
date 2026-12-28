@@ -1,0 +1,744 @@
+[
+  {
+    "objectID": "tasks.html",
+    "href": "tasks.html",
+    "title": "Tasks",
+    "section": "",
+    "text": "Each task uses the same procedure. You give a command. An agent does the work, and a different agent reviews it. You then get a short summary with the paths of the reports.",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "tasks.html#sec-review",
+    "href": "tasks.html#sec-review",
+    "title": "Tasks",
+    "section": "Review a draft",
+    "text": "Review a draft\n/review paper/main.tex\nThree agents read the draft at the same time:\n\nstrategist-critic checks the identification and the inference.\nwriter-critic checks the claims, the text, and the format.\nverifier compiles the paper and checks the scripts and files.\n\nIf the paper has formal theory or an economic model, a critic for that part also reads it. Each agent writes a report in quality_reports/. The summary gives the score, the verdict, and the three most important corrections.\nFor a smaller review, add an option: --methods, --model, --theory, --code, or --proofread.",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "tasks.html#sec-peer",
+    "href": "tasks.html#sec-peer",
+    "title": "Tasks",
+    "section": "Simulate a journal review",
+    "text": "Simulate a journal review\n/review --peer JHR paper/main.tex\n\nA script prints the profile of the journal: scope, standard, usual concerns, and format.\nThe editor reads the paper first. The editor can reject it at this point and name better journals.\nTwo referees read the paper at the same time. One examines the contribution, and the other examines the methods. Neither sees the report of the other.\nThe editor puts each major concern in one of three classes: fatal, addressable, or taste. Then the editor writes the decision.\n\nYou get four reports and one HTML page. The decision letter tells you what you must address, what you should address, and where you may push back. A simulated review finds problems early. It does not predict the real decision.\n--stress gives a hostile review that does not count in the score. --peer --r2 runs a second round with the same referees.",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "tasks.html#sec-write",
+    "href": "tasks.html#sec-write",
+    "title": "Tasks",
+    "section": "Write a section",
+    "text": "Write a section\n/write intro\n\nClaude looks for the evidence: tables, figures, memos, and the results summary. A claim without evidence becomes [PENDING: ...].\nThe writer drafts the section for your paper type and journal, in your voice.\nwriter-critic scores the draft. The writer corrects it, for three rounds at most.\n\nYou get paper/sections/intro.tex, a review report, and an updated claim-source map. The map connects each number in the paper to a script and an output file. Read the draft yourself, because you are responsible for its accuracy.\nOther sections: data, strategy, model, results, conclusion, abstract, or full. To teach Claude your voice, type /write style-guide &lt;folder with your papers&gt;.",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "tasks.html#sec-full",
+    "href": "tasks.html#sec-full",
+    "title": "Tasks",
+    "section": "Run the full sequence",
+    "text": "Run the full sequence\n/new-project &lt;topic&gt;\n\n\n\nTable 1. Phases of the full sequence\n\n\n\n\n\n\n\n\n\n\nPhase\nAgents that do the work\nCondition to continue\n\n\n\n\nDiscovery\nlibrarian, explorer\nA research question, and a literature review or a data assessment\n\n\nStrategy\nstrategist, modeler, theorist\nThe critic of the memo gives 80 or more. Experiments also need a pre-analysis plan\n\n\nExecution\ndata-engineer, coder, writer\nThe critics of the code and the text give 80 or more\n\n\nPeer review\neditor, two referees, all critics\nThe submission gate passes. See Rules and gates\n\n\nSubmission\ncoder, verifier\nYou decide, and you submit\n\n\n\n\n\n\nClaude stops for your decisions, for example a choice between two estimators. If you close the session, the next one continues from the recorded phase.",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "tasks.html#sec-revise",
+    "href": "tasks.html#sec-revise",
+    "title": "Tasks",
+    "section": "Answer referees",
+    "text": "Answer referees\n/revise reports/referee1.pdf reports/referee2.pdf\nClaude gives each comment a number and a class:\n\n\n\nTable 2. Classes of referee comments\n\n\n\n\n\n\n\n\n\n\nClass\nWho does the work\nExample\n\n\n\n\nNew analysis\nThe applicable agent, then the writer\n“Show results by subgroup”\n\n\nRewrite or clarification\nThe writer\n“Explain the exclusion restriction”\n\n\nDisagree\nYou, always\n“Your identifying assumption fails”\n\n\nMinor\nThe writer\nA missing citation\n\n\n\n\n\n\nYou get a list of all comments with their status, a response letter in LaTeX, and the revised sections. A result that does not exist yet appears as TBD in the letter.",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "tasks.html#sec-talk",
+    "href": "tasks.html#sec-talk",
+    "title": "Tasks",
+    "section": "Make a talk",
+    "text": "Make a talk\n/talk create seminar\n\n\n\nTable 3. Talk formats\n\n\n\n\n\n\n\n\n\n\nFormat\nMinutes\nSlides\n\n\n\n\njob-market\n45 to 50\n35 to 45\n\n\nseminar\n60 to 75\n40 to 55\n\n\nshort\n15 to 20\n12 to 18\n\n\nlightning\n5 to 7\n5 to 8\n\n\n\n\n\n\nThe default is Quarto web slides. Add --beamer for LaTeX slides. Each number on a slide must come from the paper. The score of a talk is advice only.",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "tasks.html#sec-submit",
+    "href": "tasks.html#sec-submit",
+    "title": "Tasks",
+    "section": "Choose a journal and submit",
+    "text": "Choose a journal and submit\n\n\n\nTable 4. Submission commands\n\n\n\n\n\n\n\n\n\nCommand\nResult\n\n\n\n\n/submit target\nA ranked list of journals, with the reasons and the risks\n\n\n/submit package\nA replication package in paper/replication/\n\n\n/submit audit\nA check of the package and the paper\n\n\n/submit final\nThe last gate. If it passes, you get a draft cover letter and a checklist\n\n\n\n\n\n\nCo-Author never submits, uploads, or sends a paper. You do that.",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "tasks.html#sec-save",
+    "href": "tasks.html#sec-save",
+    "title": "Tasks",
+    "section": "Save your progress",
+    "text": "Save your progress\n\nType /checkpoint at the end of a phase. It saves the decisions, the session report, and the project state.\nType /compact to shorten the conversation, or /clear to start a new one.\n\nClaude Code then loads a short summary of the project state automatically. It cannot recover a decision that you did not save.",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "tasks.html#sec-problems",
+    "href": "tasks.html#sec-problems",
+    "title": "Tasks",
+    "section": "Solve a problem",
+    "text": "Solve a problem\n\n\n\nTable 5. Common problems\n\n\n\n\n\n\n\n\n\nProblem\nWhat to do\n\n\n\n\nLaTeX does not compile\nRun python3 scripts/compile_tex.py paper/main.tex and read the last line. The full log is in paper/main.build.log\n\n\nClaude Code blocks an edit with blocking because onFailure is \"block\"\nA guard script failed. Read the error text and repair the script in .claude/hooks/\n\n\nClaude Code blocks edits with FREEZE ACTIVE\nYou limited the edits for this session. Type /freeze off\n\n\nA hook does not run\nType /hooks. Check that you trust the folder and that python3 works\n\n\nThe score is “provisional”\nA necessary review is missing. Run it\n\n\nA score is “stale”\nThe file changed after the review. Run the review again\n\n\nClaude forgot the state of the project\nAsk Claude to run python3 scripts/pipeline_state.py summary and to read the active plan",
+    "crumbs": [
+      "Use it",
+      "Tasks"
+    ]
+  },
+  {
+    "objectID": "rules.html",
+    "href": "rules.html",
+    "title": "Rules and gates",
+    "section": "",
+    "text": "A gate compares the total score with a limit. A script calculates the total, not a model.\n\n\n\n\n  \n  70\n  80Commit\n  90Pull request\n  95Submission\n  100\n\n\n\nFigure 1. The three gates on the score scale\n\n\n\n\nNotes: The colored part shows the range for a submission. The total score is a weighted mean of the reviews that apply to your paper type.\n\nFor a submission, the total score is not sufficient. These conditions also apply:\n\nEach part has 80 points or more. A good literature review cannot compensate for weak identification.\nThe verifier gives a PASS.\nAll reviews are current, complete, and at the highest level of severity.\nThe simulated editor does not ask for a major revision or reject the paper.\n\nA high score is evidence only. It never gives permission to commit, push, publish, or submit. You give that permission.",
+    "crumbs": [
+      "Understand it",
+      "Rules and gates"
+    ]
+  },
+  {
+    "objectID": "rules.html#sec-gates",
+    "href": "rules.html#sec-gates",
+    "title": "Rules and gates",
+    "section": "",
+    "text": "A gate compares the total score with a limit. A script calculates the total, not a model.\n\n\n\n\n  \n  70\n  80Commit\n  90Pull request\n  95Submission\n  100\n\n\n\nFigure 1. The three gates on the score scale\n\n\n\n\nNotes: The colored part shows the range for a submission. The total score is a weighted mean of the reviews that apply to your paper type.\n\nFor a submission, the total score is not sufficient. These conditions also apply:\n\nEach part has 80 points or more. A good literature review cannot compensate for weak identification.\nThe verifier gives a PASS.\nAll reviews are current, complete, and at the highest level of severity.\nThe simulated editor does not ask for a major revision or reject the paper.\n\nA high score is evidence only. It never gives permission to commit, push, publish, or submit. You give that permission.",
+    "crumbs": [
+      "Understand it",
+      "Rules and gates"
+    ]
+  },
+  {
+    "objectID": "rules.html#sec-weights",
+    "href": "rules.html#sec-weights",
+    "title": "Rules and gates",
+    "section": "Weights",
+    "text": "Weights\n\n\n\nTable 1. Weights in the total score\n\n\n\n\n\n\n\n\n\n\nPart\nWeight\nReviewer\n\n\n\n\nIdentification\n25\nstrategist-critic\n\n\nPaper\n25\nThe mean of the two referees\n\n\nEconometric theory (if it applies)\n20\ntheorist-critic\n\n\nEconomic model (if it applies)\n20\nmodeler-critic\n\n\nCode\n15\ncoder-critic\n\n\nLiterature\n10\nlibrarian-critic\n\n\nData\n10\nexplorer-critic\n\n\nText and format\n10\nwriter-critic\n\n\nReplication\n5\nverifier\n\n\n\n\n\n\n\nNotes: The script divides by the sum of the weights that apply. The weights are in .claude/policies/registry.md. The score of a talk is not part of the total.",
+    "crumbs": [
+      "Understand it",
+      "Rules and gates"
+    ]
+  },
+  {
+    "objectID": "rules.html#sec-severity",
+    "href": "rules.html#sec-severity",
+    "title": "Rules and gates",
+    "section": "Severity",
+    "text": "Severity\nThe reviews become stricter as the paper matures. The same error costs more points in a later phase.\n\n\n\nTable 2. Severity by phase\n\n\n\n\n\n\n\n\n\n\nPhase\nLevel\nWhat the reviewer looks for\n\n\n\n\nDiscovery\nLow\nProblems in the direction of the project\n\n\nStrategy\nMedium\nWeak identification or a weak model\n\n\nExecution\nHigh\nAll problems\n\n\nPeer review, submission\nMaximum\nThe standard of a demanding referee",
+    "crumbs": [
+      "Understand it",
+      "Rules and gates"
+    ]
+  },
+  {
+    "objectID": "rules.html#sec-invariants",
+    "href": "rules.html#sec-invariants",
+    "title": "Rules and gates",
+    "section": "Content rules",
+    "text": "Content rules\nReports use these numbers. For example, “INV-11” in a report means that a number in the text does not match its table.\n\n\n\nTable 3. The 25 content rules\n\n\n\n\n\n\n\n\n\nRule\nContent\n\n\n\n\nPaper\n\n\n\nINV-1\nEach table has notes: variables, sample, and data source\n\n\nINV-2\nEach figure has a caption and a note\n\n\nINV-3\nTables have no vertical lines and no \\hline\n\n\nINV-4\nSignificance stars follow the journal. AEA journals do not use them\n\n\nINV-5\nThe abstract has 150 words or fewer\n\n\nINV-6\nJEL codes and keywords follow the abstract\n\n\nINV-7\nOne symbol has one meaning in the full paper\n\n\nINV-8\nEach causal claim has an identification section\n\n\nINV-9\nThe bibliography uses biblatex and biber\n\n\nINV-10\nhyperref and cleveref load last\n\n\nINV-11\nNumbers in the text match the tables and figures\n\n\nINV-12\nA figure has no title inside the image\n\n\nINV-13\nScripts export only the body of a table\n\n\nCode\n\n\n\nINV-14\nOne random seed, at the top of the main script\n\n\nINV-15\nAll packages load at the top\n\n\nINV-16\nNo absolute paths\n\n\nINV-17\nNo vectors that grow in a loop\n\n\nINV-18\nResults go to the folder that CLAUDE.md gives\n\n\nINV-19\nNo setwd(), rm(list = ls()), or install.packages()\n\n\nTalks\n\n\n\nINV-20\nThe notation of a talk is the same as in the paper\n\n\nINV-21\nEach claim on a slide is in the paper\n\n\nProvenance\n\n\n\nINV-22\nA map connects each number in the paper to a script and an output file\n\n\nINV-23\nRandom, machine learning, and language model steps record versions, prompts, seeds, and data splits\n\n\nINV-24\nA model reports the source of each parameter and the accuracy of the solution\n\n\nINV-25\nThe paper separates pre-registered analysis from exploratory analysis\n\n\n\n\n\n\n\nNotes: A journal profile can replace INV-4, INV-5, INV-6, and INV-9. The full text is in .claude/policies/content-invariants.md.",
+    "crumbs": [
+      "Understand it",
+      "Rules and gates"
+    ]
+  },
+  {
+    "objectID": "paper-types.html",
+    "href": "paper-types.html",
+    "title": "Paper types",
+    "section": "",
+    "text": "You write the paper type in CLAUDE.md, or /strategize proposes it. The type has three effects:",
+    "crumbs": [
+      "Decide",
+      "Paper types"
+    ]
+  },
+  {
+    "objectID": "paper-types.html#sec-select",
+    "href": "paper-types.html#sec-select",
+    "title": "Paper types",
+    "section": "Select a type",
+    "text": "Select a type\nAsk this question: What must a referee believe for the first result in the abstract to be true? The answer gives the primary type.\nIn Table 1, Model is an economic model, and Theory is formal econometric theory. “Yes” means that the review always applies. “If used” means that it applies when the paper contains that part.\n\n\n\nTable 1. The 22 paper types\n\n\n\n\n\n\n\n\n\n\n\nType\nUse it for\nModel\nTheory\n\n\n\n\nCausal designs\n\n\n\n\n\ndid-event-study\nDifference-in-differences and event studies\nIf used\nNo\n\n\niv-shift-share\nInstrumental variables, judge designs, shift-share\nIf used\nNo\n\n\nrdd-rkd-bunching\nRegression discontinuity, kinks, bunching\nIf used\nNo\n\n\nsynthetic-control\nOne or a few treated units\nNo\nNo\n\n\nexperiments\nField, laboratory, online, and survey experiments\nIf used\nNo\n\n\nselection-on-observables\nMatching, weighting, regression adjustment\nNo\nNo\n\n\ncausal-ml\nDouble machine learning, causal forests\nNo\nIf used\n\n\nhistory-spatial\nEconomic history, persistence, spatial data\nIf used\nIf used\n\n\nPrediction and text\n\n\n\n\n\nml-prediction-measurement\nPrediction problems, measures from machine learning\nNo\nIf used\n\n\ntext-as-data\nTopic models, classifiers, text measures\nNo\nIf used\n\n\nai-llm\nLanguage models as a tool or as the subject\nIf used\nIf used\n\n\nModels and theory\n\n\n\n\n\nstructural-micro\nDemand, auctions, dynamic choice\nYes\nIf used\n\n\nsufficient-statistics\nWelfare formulas, optimal taxation\nYes\nIf used\n\n\napplied-theory\nA model that organizes evidence\nYes\nNo\n\n\npure-theory\nTheorems and proofs\nYes\nNo\n\n\nMacro and general equilibrium\n\n\n\n\n\nmacro-models\nRBC, New Keynesian, HANK, OLG, search\nYes\nNo\n\n\nmacro-time-series\nSVAR, local projections, forecasts\nIf used\nIf used\n\n\nquantitative-ge\nTrade, spatial, CGE, climate models\nYes\nNo\n\n\ncomputational-simulation\nAgent-based models, microsimulation\nYes\nNo\n\n\nFacts, methods, and synthesis\n\n\n\n\n\ndescriptive-measurement\nNew facts and new measures\nNo\nNo\n\n\neconometric-methods\nNew estimators and tests\nNo\nYes\n\n\nmeta-analysis-replication\nMeta-analysis, replication\nNo\nNo\n\n\n\n\n\n\n\nSource: .claude/references/methods/README.md.",
+    "crumbs": [
+      "Decide",
+      "Paper types"
+    ]
+  },
+  {
+    "objectID": "paper-types.html#sec-combine",
+    "href": "paper-types.html#sec-combine",
+    "title": "Paper types",
+    "section": "Combine two types",
+    "text": "Combine two types\nAdd a secondary type when a second claim needs its own checks:\n**Paper type:** did-event-study (secondary: sufficient-statistics)\nThe secondary checks apply only to that claim. If two rules disagree, the stricter rule applies.\n\n\n\nTable 2. Frequent combinations\n\n\n\n\n\n\n\n\n\n\nPrimary\nSecondary\nExample\n\n\n\n\ndid-event-study\nsufficient-statistics\nAn estimated elasticity goes into a welfare formula\n\n\niv-shift-share\nquantitative-ge\nLocal estimates give an aggregate counterfactual\n\n\nexperiments\nstructural-micro\nAn experiment tests a model\n\n\napplied-theory\nA causal design\nThe paper tests the predictions of its model",
+    "crumbs": [
+      "Decide",
+      "Paper types"
+    ]
+  },
+  {
+    "objectID": "paper-types.html#sec-limits",
+    "href": "paper-types.html#sec-limits",
+    "title": "Paper types",
+    "section": "Limits",
+    "text": "Limits\n\nThe playbooks describe good practice at the time of writing. Check a new estimator against its paper.\nThe Stata, MATLAB, Dynare, and Julia examples come from the documentation. Nobody ran them on the computer that built the playbooks.\nA claim or a package with the mark UNVERIFIED needs your check.",
+    "crumbs": [
+      "Decide",
+      "Paper types"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Co-Author",
+    "section": "",
+    "text": "Abstract. Co-Author helps you take an economics paper from an idea to a submission. You describe a task in Claude Code. One agent does the work, and a different agent reviews it. A script combines the review scores. You make the research decisions. The workflow covers literature, data, identification, economic models, code, writing, peer review, talks, and replication packages.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#start",
+    "href": "index.html#start",
+    "title": "Co-Author",
+    "section": "Start",
+    "text": "Start\n\nOpen the project folder in Claude Code. In a terminal, go to the folder and type claude. The desktop app and the IDE extensions also work.\nAccept the trust question if you know where the folder came from. The hooks and the approved commands work only in a trusted folder. Type /hooks and check that you see seven hooks.\nFill in the Project fields in CLAUDE.md. As an alternative, type /discover interview. Claude asks you questions and then proposes the fields.\nType your first command. Use Table 1.\n\n\n\n\nTable 1. First commands\n\n\n\n\n\n\n\n\n\n\nYou have\nType this\nYou get\n\n\n\n\nAn idea\n/discover interview &lt;topic&gt;\nA research question and a list of possible paper types\n\n\nA draft\n/review paper/main.tex\nScores and the most important corrections\n\n\nData and a strategy\n/analyze data/raw/&lt;file&gt;\nScripts, tables, figures, and a results summary\n\n\nReferee reports\n/revise &lt;report files&gt;\nA list of all comments and a draft of the response letter\n\n\nOnly a topic\n/new-project &lt;topic&gt;\nThe full sequence, with a stop at each decision\n\n\n\n\n\n\nYou can also describe the task in your own words. Claude Code then selects the command. Three commands start only when you type them: /new-project, /freeze, and /careful.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#contents-of-the-workflow",
+    "href": "index.html#contents-of-the-workflow",
+    "title": "Co-Author",
+    "section": "Contents of the workflow",
+    "text": "Contents of the workflow\n\n\n\nTable 2. Contents of the workflow\n\n\n\n\n\n\n\n\n\n\nPart\nNumber\nFunction\n\n\n\n\nAgents\n22\nNine do the work, eight review it, and three simulate a journal. One checks builds, and one writes this guide\n\n\nCommands\n14\nYou type them, for example /review\n\n\nProject workflows\n4\nThey run groups of agents in a fixed order\n\n\nPaper types\n22\nEach has a playbook, from difference-in-differences to pure theory\n\n\nJournals\n2,649\nABDC 2025 ratings. 129 journals also have a profile with submission rules\n\n\nContent rules\n25\nAll reviews check them, for example “numbers in the text match the tables”",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#requirements",
+    "href": "index.html#requirements",
+    "title": "Co-Author",
+    "section": "Requirements",
+    "text": "Requirements\n\n\n\nTable 3. Requirements\n\n\n\n\n\n\n\n\n\nTool\nUsed for\n\n\n\n\nClaude Code, version 2.1.354 or later for Opus 5.6\nAll tasks. Type claude update to get the latest version\n\n\nPython 3.9 or later\nHooks, scores, and the journal search\n\n\nR, Python, Julia, Stata, or MATLAB with Dynare\nYour analysis\n\n\nA LaTeX system\nThe paper. The build script finds latexmk, TinyTeX, tectonic, or the engine that you have\n\n\nQuarto (optional)\nWeb slides and this guide\n\n\nGit (optional, recommended)\nA way to undo changes. See Decisions",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#decide-first",
+    "href": "index.html#decide-first",
+    "title": "Co-Author",
+    "section": "Decide first",
+    "text": "Decide first\nThree decisions have the largest effect on safety and cost. Decisions gives the options and a recommendation for each one.\n\nHow much Claude can do without your approval.\nWhich effort level the agents use.\nWhat you can send to an external model, if your data are restricted.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#origin",
+    "href": "index.html#origin",
+    "title": "Co-Author",
+    "section": "Origin",
+    "text": "Origin\nHugo Sant’Anna made the original project, Clo-Author, under the MIT License. Co-Author keeps its research safeguards and adds paper types, a journal database, and a model review. This site contains the guide only. It does not contain the workflow files.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "decisions.html",
+    "href": "decisions.html",
+    "title": "Decisions",
+    "section": "",
+    "text": "Table 1 gives a recommendation for a typical paper. The sections after it give the factors.",
+    "crumbs": [
+      "Decide",
+      "Decisions"
+    ]
+  },
+  {
+    "objectID": "decisions.html#sec-approval",
+    "href": "decisions.html#sec-approval",
+    "title": "Decisions",
+    "section": "How much can Claude do without your approval?",
+    "text": "How much can Claude do without your approval?\nThe permission mode of Claude Code sets this.\n\n\n\nTable 2. Permission modes\n\n\n\n\n\n\n\n\n\n\n\nMode\nWhat runs without a question\nAdvantage\nRisk\n\n\n\n\nManual\nOnly reads and small actions\nYou see each change first\nMany questions. After some time, you may approve without reading\n\n\nAuto\nAll actions that a second model accepts\nFew questions. It blocks, for example, a forced push or the deletion of older files\nThe second model can make an error\n\n\nBypass\nAlmost all actions\nNo delays\nOne incorrect command can delete your work\n\n\n\n\n\n\nThe documentation recommends Bypass only for isolated containers and virtual machines.\n\nRecommendation. Use auto mode on your own computer. In all three modes, this project asks you before a commit, a push, or the deletion of a folder. See Safety.",
+    "crumbs": [
+      "Decide",
+      "Decisions"
+    ]
+  },
+  {
+    "objectID": "decisions.html#sec-effort",
+    "href": "decisions.html#sec-effort",
+    "title": "Decisions",
+    "section": "Which effort level is sufficient?",
+    "text": "Which effort level is sufficient?\nEffort sets how much a model thinks. More effort can find more problems. It also takes more time and uses more of your plan.\n\n\n\nTable 3. Effort levels\n\n\n\n\n\n\n\n\n\nLevel\nUse it for\n\n\n\n\nmedium\nClear tasks: a section, a script, a talk. This is the default of Opus 5.6\n\n\nhigh\nWork where an error is expensive: identification, proofs, model solutions, final reviews\n\n\nxhigh\nHard work, when high was not sufficient\n\n\nmax\nOne very hard problem. This level can think too much, and it gives a smaller gain for each token\n\n\n\n\n\n\nThe level of your session has a large effect on the cost. Thirteen of the 22 agents copy it, and these include most critics. If you set max, all thirteen use max. The other nine use Sonnet at its default level.\nYou can set the level of the agents separately:\n\nAll agents: add \"CLAUDE_CODE_SUBAGENT_EFFORT\": \"medium\" to the env block in .claude/settings.json. This needs version 2.1.315 or later.\nOne agent: add effort: high to its file in .claude/agents/. This line has priority over the first method.\n\n\nRecommendation. Type /effort medium for daily work. Type /effort high before you design the strategy, solve the model, or run the final reviews.",
+    "crumbs": [
+      "Decide",
+      "Decisions"
+    ]
+  },
+  {
+    "objectID": "decisions.html#sec-data",
+    "href": "decisions.html#sec-data",
+    "title": "Decisions",
+    "section": "Which data can Claude read?",
+    "text": "Which data can Claude read?\nYour scripts run on your computer. But Claude Code sends to Anthropic all text that Claude reads, and this includes data rows that a script prints. Read your data agreement before the first task.\n\n\n\nTable 4. Data policy by account, December 2026\n\n\n\n\n\n\n\n\n\n\nAccount\nTraining on your text\nTime that Anthropic keeps it\n\n\n\n\nFree, Pro, Max, Ultra\nOnly if your privacy setting permits it\n30 days, or five years if you permit training\n\n\nTeam, Enterprise, API\nNo, unless your organization agrees\n30 days. Some Enterprise accounts have zero retention\n\n\n\n\n\n\n\nSource: Data usage in the Claude Code documentation. Policies can change, so read the page before you decide.\n\nConsider these factors:\n\nThe agreement. If it does not permit external processing, Claude can write the code. You then run the code in the secure environment.\nThe model. Opus 5.6 needs data retention, unless Anthropic approves your organization. Under a zero-retention contract, use Opus 5.5.\nYour disk. Claude Code also keeps the conversations as plain text in ~/.claude/projects/.\n\n\nRecommendation. Before the first task, write access: restricted for the dataset in data/MANIFEST.md. Claude then uses only scripts that print names, types, counts, and missing values. This is an instruction, not a technical barrier. If no external system may see the data, keep them out of the project folder.",
+    "crumbs": [
+      "Decide",
+      "Decisions"
+    ]
+  },
+  {
+    "objectID": "decisions.html#sec-git",
+    "href": "decisions.html#sec-git",
+    "title": "Decisions",
+    "section": "How can you undo an error?",
+    "text": "How can you undo an error?\n\n\n\nTable 5. Methods to undo a change\n\n\n\n\n\n\n\n\n\n\nMethod\nWhat it restores\nWhat it does not restore\n\n\n\n\n/rewind\nFiles that Claude edited in the conversation\nFiles that only a shell command changed, and most files that an agent changed\n\n\nGit\nAll files that you committed\nWork after the last commit\n\n\nA backup disk\nAll files at the time of the backup\nWork after the last backup\n\n\n\n\n\n\nIn this workflow, agents and scripts make most files. Thus /rewind is not sufficient.\n\nRecommendation. Put the project in a private Git repository before the first task. Commit at the end of each phase. Claude commits only when you ask. Do not commit restricted data.",
+    "crumbs": [
+      "Decide",
+      "Decisions"
+    ]
+  },
+  {
+    "objectID": "decisions.html#sec-reviews",
+    "href": "decisions.html#sec-reviews",
+    "title": "Decisions",
+    "section": "Which reviews are worth their cost?",
+    "text": "Which reviews are worth their cost?\nEach agent reads the paper again, so the cost increases with the number of agents. A review also becomes stale when you change the file.\n\n\n\nTable 6. Reviews by stage\n\n\n\n\n\n\n\n\n\n\nTime\nReview\nAgents\n\n\n\n\nDuring the work\n/review --methods, --code, or --proofread\n1\n\n\nAfter a complete draft\n/review paper/main.tex\n3 to 5\n\n\nWhen you think that the paper is ready\n/review --peer &lt;journal&gt;\n4 runs\n\n\nBefore a submission\n/review --all\nAll that apply\n\n\n\n\n\n\n\nRecommendation. Correct the identification before you pay for a review of the text. An error in the design can make the text obsolete.",
+    "crumbs": [
+      "Decide",
+      "Decisions"
+    ]
+  },
+  {
+    "objectID": "decisions.html#sec-rounds",
+    "href": "decisions.html#sec-rounds",
+    "title": "Decisions",
+    "section": "How many review rounds?",
+    "text": "How many review rounds?\nAfter a low score, the worker corrects the file and a new critic reads it. The limit is three rounds. After that, you decide.\n\nFewer rounds cost less. A guide to Opus 5.6 recommends two at most.\nMore rounds help when the corrections are difficult, for example in a proof.\n\n\nRecommendation. Keep three rounds for the strategy, the model, and the final draft. For other tasks, write “two rounds at most” in your request.",
+    "crumbs": [
+      "Decide",
+      "Decisions"
+    ]
+  },
+  {
+    "objectID": "decisions.html#sec-folders",
+    "href": "decisions.html#sec-folders",
+    "title": "Decisions",
+    "section": "One folder or many?",
+    "text": "One folder or many?\nThe project state records one paper: its phase, its scores, and its decisions. A second paper in the same folder makes these records incorrect.\n\nRecommendation. Keep an empty copy of the workflow as a template. Make a new copy for each paper.",
+    "crumbs": [
+      "Decide",
+      "Decisions"
+    ]
+  },
+  {
+    "objectID": "decisions.html#sec-model",
+    "href": "decisions.html#sec-model",
+    "title": "Decisions",
+    "section": "Which model?",
+    "text": "Which model?\n\n\n\nTable 7. Models, December 2026\n\n\n\n\n\n\n\n\n\n\nModel\nUse it for\nAPI price\n\n\n\n\nOpus 5.6\nThe session and the important agents\nReference\n\n\nFable 5.2\nVery long tasks without you\nTwice the reference\n\n\nSonnet 5.6\nSearches, data work, slides, and checks. Nine agents use it\nHalf the reference\n\n\n\n\n\n\n\nRecommendation. Use Opus 5.6 for the session, and do not change the models of the agents. After a new model appears, test your effort level again. The same level does not mean the same thing on two models.",
+    "crumbs": [
+      "Decide",
+      "Decisions"
+    ]
+  },
+  {
+    "objectID": "commands.html",
+    "href": "commands.html",
+    "title": "Commands",
+    "section": "",
+    "text": "Type a command in the Claude Code prompt, not in your shell. You can also write the request in your own words, for example “referee this for QJE”.",
+    "crumbs": [
+      "Use it",
+      "Commands"
+    ]
+  },
+  {
+    "objectID": "commands.html#sec-skills",
+    "href": "commands.html#sec-skills",
+    "title": "Commands",
+    "section": "The 14 commands",
+    "text": "The 14 commands\n\n\n\nTable 1. Commands\n\n\n\n\n\n\n\n\n\n\nCommand\nOptions\nFunction\n\n\n\n\n/discover\ninterview, lit, data, ideate\nFinds the research question, the literature, and the data\n\n\n/strategize\nstrategy, pap, theory, model\nWrites the identification strategy, the pre-analysis plan, the econometric theory, or the economic model. It also sets the paper type\n\n\n/analyze\n&lt;dataset or goal&gt;, --dual R,python\nCleans data, estimates or solves the model, and makes the exhibits. --dual does the work in two languages and compares the results\n\n\n/write\nintro, data, strategy, model, results, conclusion, abstract, full, humanize &lt;file&gt;, style-guide &lt;folder&gt;\nWrites or revises sections. humanize removes patterns that sound like AI text\n\n\n/review\nSee Table 2\nReviews a paper, code, a model, or a proof\n\n\n/revise\n&lt;report files&gt;\nSorts the referee comments and drafts the response\n\n\n/talk\ncreate, audit, compile, and a format\nMakes and checks slides\n\n\n/submit\ntarget, package, audit, final\nSelects a journal and prepares the submission\n\n\n/tools\ncompile, validate-bib, lint, journal, log, commit, context, deploy, learn, upgrade, dashboard\nSmall utilities. They do not use agents\n\n\n/checkpoint\n--memory-only, --dry-run, and others\nSaves the session for the next one\n\n\n/dashboard\nrefresh, create, add-changelog, --open\nMakes a one-page HTML overview of the project\n\n\n/new-project\n&lt;topic&gt;, interactive\nRuns the full sequence. Only you can start it\n\n\n/freeze\n&lt;folders&gt;, off\nLimits file edits to the folders that you name. Only you can start it\n\n\n/careful\non, off, status\nBlocks destructive shell commands. Only you can start it",
+    "crumbs": [
+      "Use it",
+      "Commands"
+    ]
+  },
+  {
+    "objectID": "commands.html#sec-review-options",
+    "href": "commands.html#sec-review-options",
+    "title": "Commands",
+    "section": "Options of /review",
+    "text": "Options of /review\n\n\n\nTable 2. Options of /review\n\n\n\n\n\n\n\n\n\n\nOption\nAgents\nUse it for\n\n\n\n\n&lt;paper.tex&gt;\n3 to 5\nA full check of a draft\n\n\n--methods\n1\nThe identification and the inference\n\n\n--model\n1\nAn economic model and its proofs\n\n\n--theory\n1\nEconometric theory and its proofs\n\n\n--code &lt;file&gt;\n1\nA script\n\n\n--proofread\n1\nText, format, and voice only\n\n\n--peer &lt;journal&gt;\n4 runs\nA simulated journal review\n\n\n--stress &lt;journal&gt;\n4 runs\nA hostile review. It does not count in the score\n\n\n--peer --r2 &lt;journal&gt;\n3 runs\nA second round after a simulated first round\n\n\n--replicate &lt;language&gt;\n2 or more runs\nThe same analysis in a second language\n\n\n--all\nAll that apply\nThe full score before a submission",
+    "crumbs": [
+      "Use it",
+      "Commands"
+    ]
+  },
+  {
+    "objectID": "commands.html#sec-workflows",
+    "href": "commands.html#sec-workflows",
+    "title": "Commands",
+    "section": "Project workflows",
+    "text": "Project workflows\nA project workflow is a script that runs agents in a fixed order. The commands start these workflows for you. If your setup does not have them, the commands use direct agent calls and give the same reports.\n\n\n\nTable 3. Project workflows\n\n\n\n\n\n\n\n\n\nWorkflow\nWhat it does\n\n\n\n\n/worker-critic\nOne agent works, and its critic reviews. They repeat until the score is high enough, for three rounds at most\n\n\n/discovery-sweep\nSearches the literature and the data at the same time\n\n\n/quality-gate\nRuns the applicable critics and the verifier at the same time\n\n\n/peer-review\nEditor, two referees, then the decision of the editor",
+    "crumbs": [
+      "Use it",
+      "Commands"
+    ]
+  },
+  {
+    "objectID": "commands.html#sec-scripts",
+    "href": "commands.html#sec-scripts",
+    "title": "Commands",
+    "section": "Scripts that you can run",
+    "text": "Scripts that you can run\n\n\n\nTable 4. Scripts\n\n\n\n\n\n\n\n\n\nScript\nResult\n\n\n\n\npython3 scripts/project_status.py\nA short summary of the project\n\n\npython3 scripts/quality_score.py\nThe scores and the gate verdicts\n\n\npython3 scripts/pipeline_state.py summary\nThe phase, the plan, and the recorded reviews\n\n\npython3 scripts/journals.py lookup \"&lt;journal&gt;\"\nThe rating and the publisher. See Journals\n\n\npython3 scripts/compile_tex.py &lt;file.tex&gt;\nA PDF and a status: PASS, FAIL, PARTIAL (no bibliography), or PENDING (no LaTeX system)\n\n\npython3 scripts/check_raw.py snapshot &lt;file&gt;, then compare &lt;file&gt;\nA list of the files in data/raw/ that changed between the two commands\n\n\npython3 scripts/validate_claude_setup.py --budget\nA check of the workflow files and their cost in tokens\n\n\n\n\n\n\nAdd --help to a script to see its options.",
+    "crumbs": [
+      "Use it",
+      "Commands"
+    ]
+  },
+  {
+    "objectID": "commands.html#sec-results",
+    "href": "commands.html#sec-results",
+    "title": "Commands",
+    "section": "Where the results go",
+    "text": "Where the results go\n\n\n\nTable 5. Results\n\n\n\n\n\n\n\n\n\nFolder or file\nContents\n\n\n\n\npaper/\nThe manuscript, sections, tables, figures, talks, and the replication package\n\n\nscripts/&lt;language&gt;/\nThe analysis code and its logs\n\n\ndata/raw/\nYour original data. Claude cannot edit it\n\n\ndata/cleaned/\nData that the scripts made, with a codebook\n\n\nquality_reports/reviews/\nAll review reports. A new round makes a new file\n\n\nquality_reports/strategy/, model/, theory/, literature/\nThe memos and the literature review\n\n\nquality_reports/plans/\nThe plans for large tasks\n\n\nMEMORY.md, SESSION_REPORT.md\nDecisions and session notes from /checkpoint",
+    "crumbs": [
+      "Use it",
+      "Commands"
+    ]
+  },
+  {
+    "objectID": "changelog.html",
+    "href": "changelog.html",
+    "title": "What is new",
+    "section": "",
+    "text": "This version adapts the workflow to Opus 5.6 and Claude Code 2.1.358.\nSafety\n\nIf a file guard fails, the edit now stops. Before, the edit continued.\nClaude now asks before seven more commands that discard work, for example git restore and rm -r.\nThe project no longer pre-approves read-only Git commands. Claude Code already permits them, and one of the old rules also permitted a file write.\n\nInstructions\n\nCLAUDE.md has a new section for the style of work. It asks for plain English in reports and academic prose in papers. It also limits repeated tests and extra work.\nThe token policy explains effort levels, and how to set them for all agents with one line.\nSome rules were stronger than necessary for current models. They now give the same rule in a calm form.\n\nGuide\n\nThis guide is new. It is shorter, it uses Simplified Technical English, and it has a page for decisions.\nThe example bibliography had incorrect facts about real papers. All 12 entries now agree with publication records and abstracts.",
+    "crumbs": [
+      "Adapt it",
+      "What is new"
+    ]
+  },
+  {
+    "objectID": "changelog.html#v2612",
+    "href": "changelog.html#v2612",
+    "title": "What is new",
+    "section": "",
+    "text": "This version adapts the workflow to Opus 5.6 and Claude Code 2.1.358.\nSafety\n\nIf a file guard fails, the edit now stops. Before, the edit continued.\nClaude now asks before seven more commands that discard work, for example git restore and rm -r.\nThe project no longer pre-approves read-only Git commands. Claude Code already permits them, and one of the old rules also permitted a file write.\n\nInstructions\n\nCLAUDE.md has a new section for the style of work. It asks for plain English in reports and academic prose in papers. It also limits repeated tests and extra work.\nThe token policy explains effort levels, and how to set them for all agents with one line.\nSome rules were stronger than necessary for current models. They now give the same rule in a calm form.\n\nGuide\n\nThis guide is new. It is shorter, it uses Simplified Technical English, and it has a page for decisions.\nThe example bibliography had incorrect facts about real papers. All 12 entries now agree with publication records and abstracts.",
+    "crumbs": [
+      "Adapt it",
+      "What is new"
+    ]
+  },
+  {
+    "objectID": "changelog.html#v2610",
+    "href": "changelog.html#v2610",
+    "title": "What is new",
+    "section": "26.10, October 2026",
+    "text": "26.10, October 2026\n\nFirst version for Claude Code. It came from an edition for a different tool.\nNew agents: a modeler for economic models, and its critic.\nNew references: 22 paper types, and the ABDC 2025 journal database with 129 profiles.\nNew automation: four project workflows. New rules: INV-23 to INV-25.\nNew: standards for Stata, MATLAB, and Dynare code.",
+    "crumbs": [
+      "Adapt it",
+      "What is new"
+    ]
+  },
+  {
+    "objectID": "changelog.html#before",
+    "href": "changelog.html#before",
+    "title": "What is new",
+    "section": "Before",
+    "text": "Before\nHugo Sant’Anna made the original Clo-Author. Its guide gives the earlier history.",
+    "crumbs": [
+      "Adapt it",
+      "What is new"
+    ]
+  },
+  {
+    "objectID": "customize.html",
+    "href": "customize.html",
+    "title": "Customize",
+    "section": "",
+    "text": "Table 1. Project files\n\n\n\n\n\n\n\n\n\n\nFile\nWhat to write\nEffect\n\n\n\n\nCLAUDE.md, Project fields\nName, field, paper type, target journal, manuscript, language\nAll agents use these fields\n\n\n.claude/references/domain-profile.md\nData sources, conventions, important references, and usual referee concerns in your field\nSearches, strategy, and reviews agree with your field\n\n\n.claude/references/personal-style-guide.md\nYour sentence patterns and preferred words\nThe writer uses your voice\n\n\n\n\n\n\nTwo commands can write these files for you. /discover interview fills the first two. /write style-guide &lt;folder&gt; reads your papers and fills the third.",
+    "crumbs": [
+      "Adapt it",
+      "Customize"
+    ]
+  },
+  {
+    "objectID": "customize.html#sec-first",
+    "href": "customize.html#sec-first",
+    "title": "Customize",
+    "section": "",
+    "text": "Table 1. Project files\n\n\n\n\n\n\n\n\n\n\nFile\nWhat to write\nEffect\n\n\n\n\nCLAUDE.md, Project fields\nName, field, paper type, target journal, manuscript, language\nAll agents use these fields\n\n\n.claude/references/domain-profile.md\nData sources, conventions, important references, and usual referee concerns in your field\nSearches, strategy, and reviews agree with your field\n\n\n.claude/references/personal-style-guide.md\nYour sentence patterns and preferred words\nThe writer uses your voice\n\n\n\n\n\n\nTwo commands can write these files for you. /discover interview fills the first two. /write style-guide &lt;folder&gt; reads your papers and fills the third.",
+    "crumbs": [
+      "Adapt it",
+      "Customize"
+    ]
+  },
+  {
+    "objectID": "customize.html#sec-change",
+    "href": "customize.html#sec-change",
+    "title": "Customize",
+    "section": "Change a behavior",
+    "text": "Change a behavior\n\n\n\nTable 2. Parts that you can change\n\n\n\n\n\n\n\n\n\n\nTo change\nEdit\nExample\n\n\n\n\nThe style of reports and chat\nCLAUDE.md, Working style\nAsk for a different language or length\n\n\nThe model or effort of an agent\n.claude/agents/&lt;name&gt;.md, first lines\nmodel: opus or effort: high\n\n\nWhat an agent examines\nThe text of the same file\nAdd a check for your field\n\n\nThe weights and the gates\n.claude/policies/registry.md\nGive more weight to data\n\n\nCode conventions\n.claude/references/coding-standards-&lt;language&gt;.md\nUse a different table package\n\n\nWhat Claude must ask or must not do\n.claude/settings.json, permissions\nAdd a rule to ask or deny\n\n\n\n\n\n\nYou can also ask Claude to make the change. Say what result you want and why.",
+    "crumbs": [
+      "Adapt it",
+      "Customize"
+    ]
+  },
+  {
+    "objectID": "customize.html#sec-journal",
+    "href": "customize.html#sec-journal",
+    "title": "Customize",
+    "section": "Add a journal",
+    "text": "Add a journal\n\nFind the applicable file in .claude/references/journals/profiles/.\nCopy the section of a similar journal, and change the facts.\nUse the exact title from the database as the header. To add an abbreviation, edit aliases.csv.\nGive a source and a date for each fact. Write UNVERIFIED if you did not check it.\nRun python3 scripts/journals.py profile \"&lt;journal&gt;\" and read the result.",
+    "crumbs": [
+      "Adapt it",
+      "Customize"
+    ]
+  },
+  {
+    "objectID": "customize.html#sec-rules",
+    "href": "customize.html#sec-rules",
+    "title": "Customize",
+    "section": "Rules that work well",
+    "text": "Rules that work well\nThese factors come from the recent advice of the Claude Code team:\n\nGive the reason with each rule. Claude can then apply it to a new situation.\nKeep CLAUDE.md short. Claude reads it in each session, and each agent reads it too. Write only what Claude cannot find in the files.\nUse a permission rule or a hook for a hard limit. Text in CLAUDE.md is an instruction, not a barrier.\nRemove old rules after a model change. Type /doctor prompt-audit to find them.",
+    "crumbs": [
+      "Adapt it",
+      "Customize"
+    ]
+  },
+  {
+    "objectID": "customize.html#sec-test",
+    "href": "customize.html#sec-test",
+    "title": "Customize",
+    "section": "Test a change",
+    "text": "Test a change\npython3 scripts/validate_claude_setup.py --budget\npython3 -m unittest discover -s tests -p 'test_*.py'\nThe first command examines the files and takes seconds. The second command takes some minutes. Run it once, after your last change.",
+    "crumbs": [
+      "Adapt it",
+      "Customize"
+    ]
+  },
+  {
+    "objectID": "how-it-works.html",
+    "href": "how-it-works.html",
+    "title": "How it works",
+    "section": "",
+    "text": "The Claude Code session that you type in is the main session. It makes the plan, starts the agents, records the results, and asks you questions. An agent has its own context and one task. An agent cannot ask you a question or start a different agent.",
+    "crumbs": [
+      "Understand it",
+      "How it works"
+    ]
+  },
+  {
+    "objectID": "how-it-works.html#sec-loop",
+    "href": "how-it-works.html#sec-loop",
+    "title": "How it works",
+    "section": "The review loop",
+    "text": "The review loop\n\n\n\n\n  WorkerMakes a file, for example a strategy memo or a script\n  →\n  CriticReads only the file and the rules. Starts at 100 points and subtracts points for each problem\n  →\n  \n    80 or moreThe work continues\n    Less than 80The worker corrects the file, and a new critic reads it\n    Third low scoreThe work stops, and you decide\n  \n\n\n\nFigure 1. One worker, one critic, and three possible results\n\n\n\n\nNotes: A critic does not see the conversation or earlier reviews. It cannot change the file that it reviews.\n\nA critic is a language model, and it can be wrong. Its report is evidence for your decision. It is not proof.",
+    "crumbs": [
+      "Understand it",
+      "How it works"
+    ]
+  },
+  {
+    "objectID": "how-it-works.html#sec-agents",
+    "href": "how-it-works.html#sec-agents",
+    "title": "How it works",
+    "section": "The agents",
+    "text": "The agents\n\n\n\nTable 1. The 22 agents\n\n\n\n\n\n\n\n\n\n\nWork\nWorker\nReviewer\n\n\n\n\nLiterature\nlibrarian\nlibrarian-critic\n\n\nData sources\nexplorer\nexplorer-critic\n\n\nIdentification\nstrategist\nstrategist-critic\n\n\nEconometric theory\ntheorist\ntheorist-critic\n\n\nEconomic model\nmodeler\nmodeler-critic\n\n\nData cleaning and analysis\ndata-engineer, coder\ncoder-critic\n\n\nText\nwriter\nwriter-critic\n\n\nTalks\nstoryteller\nstoryteller-critic\n\n\nSimulated journal\n\neditor, domain-referee, methods-referee\n\n\nBuilds and files\n\nverifier (pass or fail)\n\n\nThis guide\nguide-writer\n\n\n\n\n\n\n\nEach agent is one text file in .claude/agents/. You can read and change it.",
+    "crumbs": [
+      "Understand it",
+      "How it works"
+    ]
+  },
+  {
+    "objectID": "how-it-works.html#sec-cost",
+    "href": "how-it-works.html#sec-cost",
+    "title": "How it works",
+    "section": "The cost of a session",
+    "text": "The cost of a session\nClaude Code loads some files in every session. All other files load only when a task needs them.\n\n\n\nTable 2. What loads, and when\n\n\n\n\n\n\n\n\n\n\nWhat loads\nWhen\nSize (estimated tokens)\n\n\n\n\nCLAUDE.md, the core rules, and the lists of commands and agents\nAt the start of each session\n4,500\n\n\nCLAUDE.md and the core rules\nAt the start of each agent\n2,400\n\n\nRules for papers, code, data, or talks\nWhen Claude opens such a file\nSmall\n\n\nPolicies, playbooks, and journal profiles\nWhen a task needs them\nDepends on the task\n\n\n\n\n\n\nThe largest cost is not in these files. It comes from the number of agents, the length of your paper, and the effort level. To decrease the cost:\n\nRun only the review that you need. See Decisions.\nSet a lower effort level for daily work. See Decisions.\nType /checkpoint and then /clear between phases.\nUse the scripts for facts. A script uses no agent.\n\nTo measure the files in the first two rows, run python3 scripts/validate_claude_setup.py --budget.",
+    "crumbs": [
+      "Understand it",
+      "How it works"
+    ]
+  },
+  {
+    "objectID": "how-it-works.html#sec-memory",
+    "href": "how-it-works.html#sec-memory",
+    "title": "How it works",
+    "section": "The memory of the project",
+    "text": "The memory of the project\n\n\n\nTable 3. Project records\n\n\n\n\n\n\n\n\n\n\nFile\nContents\nWho writes it\n\n\n\n\nquality_reports/pipeline_state.json\nThe phase, the scores, and the plan\nA script\n\n\nquality_reports/reviews/\nOne file for each review. Nobody overwrites a file\nThe reviewers\n\n\nSESSION_REPORT.md\nWhat happened in each session\n/checkpoint\n\n\nMEMORY.md\nDecisions and lessons\n/checkpoint\n\n\n\n\n\n\nAt the start of a session, a hook gives Claude a short summary of these records.",
+    "crumbs": [
+      "Understand it",
+      "How it works"
+    ]
+  },
+  {
+    "objectID": "journals.html",
+    "href": "journals.html",
+    "title": "Journals",
+    "section": "",
+    "text": "The workflow has ratings for 2,649 journals from the ABDC 2025 list. It also has 38 other outlets that ABDC does not rate, for example Nature, Science, and PNAS.",
+    "crumbs": [
+      "Decide",
+      "Journals"
+    ]
+  },
+  {
+    "objectID": "journals.html#sec-find",
+    "href": "journals.html#sec-find",
+    "title": "Journals",
+    "section": "Find a journal",
+    "text": "Find a journal\n\n\n\nTable 1. Journal commands\n\n\n\n\n\n\n\n\n\nQuestion\nCommand\n\n\n\n\nWhat is the rating of this journal?\npython3 scripts/journals.py lookup \"Journal of Public Economics\"\n\n\nWhat does this journal expect?\npython3 scripts/journals.py profile \"AEJ: Applied\"\n\n\nWhich journals agree with my paper type?\npython3 scripts/journals.py suggest --type did-event-study --field labor\n\n\nWhich journals have a high rating?\npython3 scripts/journals.py list --group economics --rating 'A*,A'\n\n\n\n\n\n\nThese commands do not use a model, so they cost no tokens. Keep the quotation marks around A*. You can also type /tools journal \"&lt;name&gt;\" in Claude Code.\nAn example of the output:\nJournal of Public Economics - ABDC 2025: A* (2022: A*) - FoR 3801 Applied economics\n  Publisher: Elsevier | ISSN 0047-2727 / 1879-2316 | since 1972\n  Profile: profiles/applied-micro.md\nFor a full recommendation, type /submit target. It ranks journals for your paper and gives the reasons, the risks, and the rules of each journal.",
+    "crumbs": [
+      "Decide",
+      "Journals"
+    ]
+  },
+  {
+    "objectID": "journals.html#sec-profile",
+    "href": "journals.html#sec-profile",
+    "title": "Journals",
+    "section": "What a journal profile changes",
+    "text": "What a journal profile changes\n129 journals have a profile. When you set the target journal, its profile changes these parts:\n\nThe referees. The profile gives the standard of the journal and its usual concerns.\nThe format. The profile replaces the default rules for significance stars, abstract length, JEL codes, bibliography style, and section order.\nThe submission. The profile lists fees, word limits, and data policies, with links to the sources.\n\nIf a journal has no profile, the reviews use general standards.",
+    "crumbs": [
+      "Decide",
+      "Journals"
+    ]
+  },
+  {
+    "objectID": "journals.html#sec-factors",
+    "href": "journals.html#sec-factors",
+    "title": "Journals",
+    "section": "Factors in the choice of a journal",
+    "text": "Factors in the choice of a journal\n\n\n\nTable 2. Factors for a journal\n\n\n\n\n\n\n\n\n\nFactor\nQuestion to ask\n\n\n\n\nFit\nDid the journal publish a similar paper in the last three years?\n\n\nStandard\nIs the contribution large enough for a general journal, or is it for a field journal?\n\n\nRating\nDoes your department use ABDC, a different list, or no list?\n\n\nTime\nDoes the journal publish its time to a first decision?\n\n\nFormat\nHow much work is the change of format? For science journals it is large\n\n\nPolicies\nCan you share the data and the code?",
+    "crumbs": [
+      "Decide",
+      "Journals"
+    ]
+  },
+  {
+    "objectID": "journals.html#sec-limits",
+    "href": "journals.html#sec-limits",
+    "title": "Journals",
+    "section": "Limits",
+    "text": "Limits\n\nA rating is not a measure of fit or of quality for one paper.\nIn 30 profiles, at least one fact has the mark UNVERIFIED. The website of the publisher did not permit an automatic check.\nFees and rules change. Read the author guidelines before you submit.",
+    "crumbs": [
+      "Decide",
+      "Journals"
+    ]
+  },
+  {
+    "objectID": "reports.html",
+    "href": "reports.html",
+    "title": "Example reports",
+    "section": "",
+    "text": "Each review is a text file in quality_reports/. A script can also make an HTML page from it.",
+    "crumbs": [
+      "Adapt it",
+      "Example reports"
+    ]
+  },
+  {
+    "objectID": "reports.html#sec-read",
+    "href": "reports.html#sec-read",
+    "title": "Example reports",
+    "section": "Read a report",
+    "text": "Read a report\n\nRead the verdict and the critical problems first.\nCheck each critical problem in your paper. The reviewer can be wrong.\nDecide which problems to correct. A concern with the class “taste” is optional.\nCorrect the file, and run the same review again.",
+    "crumbs": [
+      "Adapt it",
+      "Example reports"
+    ]
+  },
+  {
+    "objectID": "reports.html#sec-make",
+    "href": "reports.html#sec-make",
+    "title": "Example reports",
+    "section": "Make a page from your reports",
+    "text": "Make a page from your reports\npython3 scripts/generate_html_report.py peer-review &lt;domain.md&gt; &lt;methods.md&gt; &lt;editor.md&gt; -o review.html\n/dashboard makes one page with the state of the full project. These pages stay on your computer. Do not publish a report about an unpublished paper by accident.",
+    "crumbs": [
+      "Adapt it",
+      "Example reports"
+    ]
+  },
+  {
+    "objectID": "safety.html",
+    "href": "safety.html",
+    "title": "Safety",
+    "section": "",
+    "text": "Table 1. Actions that the project blocks or asks about\n\n\n\n\n\n\n\n\n\nAction\nResult\n\n\n\n\nEdit a file in data/raw/\nBlocked\n\n\nRead .env, *.pem, or credentials* files\nBlocked\n\n\nChange an existing review report\nBlocked for agents. Claude asks you in the main session\n\n\nCommit, push, or open or merge a pull request\nClaude asks you\n\n\nDiscard changes in Git, for example git restore or git clean\nClaude asks you\n\n\nDelete a folder with rm -r\nClaude asks you\n\n\nChange .claude/settings.json\nClaude asks you\n\n\n\n\n\n\nThese rules apply in all permission modes. To select a mode, read Decisions.",
+    "crumbs": [
+      "Understand it",
+      "Safety"
+    ]
+  },
+  {
+    "objectID": "safety.html#sec-always",
+    "href": "safety.html#sec-always",
+    "title": "Safety",
+    "section": "",
+    "text": "Table 1. Actions that the project blocks or asks about\n\n\n\n\n\n\n\n\n\nAction\nResult\n\n\n\n\nEdit a file in data/raw/\nBlocked\n\n\nRead .env, *.pem, or credentials* files\nBlocked\n\n\nChange an existing review report\nBlocked for agents. Claude asks you in the main session\n\n\nCommit, push, or open or merge a pull request\nClaude asks you\n\n\nDiscard changes in Git, for example git restore or git clean\nClaude asks you\n\n\nDelete a folder with rm -r\nClaude asks you\n\n\nChange .claude/settings.json\nClaude asks you\n\n\n\n\n\n\nThese rules apply in all permission modes. To select a mode, read Decisions.",
+    "crumbs": [
+      "Understand it",
+      "Safety"
+    ]
+  },
+  {
+    "objectID": "safety.html#sec-guards",
+    "href": "safety.html#sec-guards",
+    "title": "Safety",
+    "section": "Extra protection for one session",
+    "text": "Extra protection for one session\n\n\n\nTable 2. Session guards\n\n\n\n\n\n\n\n\n\n\nCommand\nEffect\nUse it when\n\n\n\n\n/freeze paper scripts\nClaude can edit files only in these folders\nYou want to protect the rest of the project\n\n\n/careful on\nBlocks destructive shell commands\nYou do risky work, or you leave the computer\n\n\n\n\n\n\nOnly you can start or stop these guards. Type /freeze off or /careful off to stop them.",
+    "crumbs": [
+      "Understand it",
+      "Safety"
+    ]
+  },
+  {
+    "objectID": "safety.html#sec-limits",
+    "href": "safety.html#sec-limits",
+    "title": "Safety",
+    "section": "Limits of the protection",
+    "text": "Limits of the protection\n\nA rule for a shell command is not a full barrier. It finds the usual form of a command. A script or an unusual form can do the same action without a question.\nThe block on data/raw/ applies to file edits. A shell command or a script can still change these files. To find changes, run python3 scripts/check_raw.py snapshot &lt;file&gt; before a long run and compare &lt;file&gt; after it.\nA reviewer can be wrong. Read the report before you follow it.\nA language model can invent a citation. The librarian must check each source, and it uses the mark UNVERIFIED when it cannot. Check these sources yourself.\n\nFor stronger limits, use the sandbox of Claude Code, a container, or a virtual machine.",
+    "crumbs": [
+      "Understand it",
+      "Safety"
+    ]
+  },
+  {
+    "objectID": "safety.html#sec-hooks",
+    "href": "safety.html#sec-hooks",
+    "title": "Safety",
+    "section": "Hooks",
+    "text": "Hooks\nA hook is a small script that Claude Code runs automatically. Type /hooks to see the seven hooks.\n\n\n\nTable 3. The seven hooks\n\n\n\n\n\n\n\n\n\n\n\nHook\nWhen it runs\nWhat it does\nIf the hook fails\n\n\n\n\nprotect-files\nBefore an edit\nProtects raw data, reviews, and settings\nThe edit stops\n\n\nreviewer-guard\nBefore an edit\nLets a reviewer write only its own report\nThe edit stops\n\n\nsession-guard\nBefore an edit or a shell command\nApplies /freeze and /careful\nThe action continues\n\n\npost-edit-lint\nAfter an edit\nShows format problems in code and LaTeX\nThe action continues\n\n\nsession-context\nAt the start of a session\nGives Claude the state of the project\nThe action continues\n\n\npre-compact\nBefore Claude Code shortens the conversation\nSaves the position in the plan\nThe action continues\n\n\nsave-session-state\nAt the end of a session\nRecords the end of the session\nThe action continues\n\n\n\n\n\n\nsession-guard does not stop the action when it fails, because it also examines each shell command. A block would stop the commands that repair it.",
+    "crumbs": [
+      "Understand it",
+      "Safety"
+    ]
+  }
+]
