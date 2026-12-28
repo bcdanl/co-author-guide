@@ -543,7 +543,7 @@ Table&nbsp;1. Phases of the full sequence
 </div>
 </figure>
 </div>
-<p>Claude stops for your decisions, for example a choice between two estimators. If you close the session, the next one continues from the recorded phase.</p>
+<p>Claude first shows the plan with its estimated cost. It stops for your decisions, for example a choice between two estimators. If you close the session, the next one continues from the recorded phase.</p>
 </section>
 <section id="sec-revise" class="level2">
 <h2 class="anchored" data-anchor-id="sec-revise">Answer referees</h2>
@@ -693,7 +693,8 @@ Table&nbsp;4. Submission commands
 <h2 class="anchored" data-anchor-id="sec-save">Save your progress</h2>
 <ol type="1">
 <li>Type <code>/checkpoint</code> at the end of a phase. It saves the decisions, the session report, and the project state.</li>
-<li>Type <code>/compact</code> to shorten the conversation, or <code>/clear</code> to start a new one.</li>
+<li>Start a new session for the next phase, or type <code>/clear</code>. Claude suggests the model and the effort level for it.</li>
+<li>To continue in the same phase, type <code>/compact</code>. It makes the conversation shorter.</li>
 </ol>
 <p>Claude Code then loads a short summary of the project state automatically. It cannot recover a decision that you did not save.</p>
 </section>

@@ -23,6 +23,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -420,6 +455,7 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#sec-approval" id="toc-sec-approval" class="nav-link active" data-scroll-target="#sec-approval">How much can Claude do without your approval?</a></li>
   <li><a href="#sec-effort" id="toc-sec-effort" class="nav-link" data-scroll-target="#sec-effort">Which effort level is sufficient?</a></li>
+  <li><a href="#sec-runs" id="toc-sec-runs" class="nav-link" data-scroll-target="#sec-runs">When is a multi-agent run worth its cost?</a></li>
   <li><a href="#sec-data" id="toc-sec-data" class="nav-link" data-scroll-target="#sec-data">Which data can Claude read?</a></li>
   <li><a href="#sec-git" id="toc-sec-git" class="nav-link" data-scroll-target="#sec-git">How can you undo an error?</a></li>
   <li><a href="#sec-reviews" id="toc-sec-reviews" class="nav-link" data-scroll-target="#sec-reviews">Which reviews are worth their cost?</a></li>
@@ -481,35 +517,40 @@ Table&nbsp;1. Summary of the decisions
 </tr>
 <tr class="even">
 <td><a href="#sec-effort">Effort</a></td>
-<td><code>medium</code>, and <code>high</code> for the most important work</td>
-<td>You have one very hard problem</td>
+<td><code>high</code> for research work</td>
+<td>You make small edits (<code>medium</code>), or one step decides the paper (<code>max</code>)</td>
 </tr>
 <tr class="odd">
+<td><a href="#sec-runs">Multi-agent runs</a></td>
+<td>Only for many independent parts, after you see the cost</td>
+<td>One agent at a time is too slow for your deadline</td>
+</tr>
+<tr class="even">
 <td><a href="#sec-data">Restricted data</a></td>
 <td>Read the data agreement first</td>
 <td>All your data are public</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#sec-git">Undo</a></td>
 <td>Git, from the first day</td>
 <td>No exception</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#sec-reviews">Reviews</a></td>
 <td>Small reviews during the work, the full set at the end</td>
 <td>The deadline is near</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#sec-rounds">Review rounds</a></td>
 <td>Three at most</td>
 <td>The cost is more important than the last corrections</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#sec-folders">Folders</a></td>
 <td>One folder for each paper</td>
 <td>No exception</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#sec-model">Model</a></td>
 <td>Opus 5.6</td>
 <td>The task runs for many hours without you</td>
@@ -575,53 +616,113 @@ Table&nbsp;2. Permission modes
 <section id="sec-effort" class="level2">
 <h2 class="anchored" data-anchor-id="sec-effort">Which effort level is sufficient?</h2>
 <p>Effort sets how much a model thinks. More effort can find more problems. It also takes more time and uses more of your plan.</p>
-<div id="tbl-effort" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[16,84]">
+<div id="tbl-effort" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[14,58,28]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-effort-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3. Effort levels
+Table&nbsp;3. Effort levels of Opus 5.6
 </figcaption>
 <div aria-describedby="tbl-effort-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 84%">
+<col style="width: 14%">
+<col style="width: 57%">
+<col style="width: 28%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Level</th>
 <th>Use it for</th>
+<th>Score and cost of a task</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>medium</code></td>
-<td>Clear tasks: a section, a script, a talk. This is the default of Opus 5.6</td>
+<td>Small edits, format, and talks. This is the default of Opus 5.6</td>
+<td>59 points, $1.91</td>
 </tr>
 <tr class="even">
 <td><code>high</code></td>
-<td>Work where an error is expensive: identification, proofs, model solutions, final reviews</td>
+<td>Research work</td>
+<td>61 points, $2.54</td>
 </tr>
 <tr class="odd">
 <td><code>xhigh</code></td>
 <td>Hard work, when <code>high</code> was not sufficient</td>
+<td>62 points, $3.95</td>
 </tr>
 <tr class="even">
 <td><code>max</code></td>
-<td>One very hard problem. This level can think too much, and it gives a smaller gain for each token</td>
+<td>One step that decides the paper: the identification, the model, a hard proof, or the last check of the main results</td>
+<td>65 points, $12.39</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>The level of your session has a large effect on the cost. Thirteen of the 22 agents copy it, and these include most critics. If you set <code>max</code>, all thirteen use <code>max</code>. The other nine use Sonnet at its default level.</p>
-<p>You can set the level of the agents separately:</p>
+<p><em>Source:</em> Artificial Analysis Intelligence Index, in the <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">announcement of Opus 5.6</a>. Anthropic estimated the costs. The index measures general tasks and not economics research, so the second column is our judgment.</p>
+<p>Agents do most of the work in a paper, so their level has the largest effect on the cost. You can set each level separately:</p>
 <ul>
-<li><strong>All agents:</strong> add <code>"CLAUDE_CODE_SUBAGENT_EFFORT": "medium"</code> to the <code>env</code> block in <code>.claude/settings.json</code>. This needs version 2.1.315 or later.</li>
-<li><strong>One agent:</strong> add <code>effort: high</code> to its file in <code>.claude/agents/</code>. This line has priority over the first method.</li>
+<li><p><strong>All agents, in all projects:</strong> add this line to <code>~/.claude/settings.json</code>. It needs Claude Code 2.1.315 or later.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="st">"env"</span><span class="er">:</span> <span class="fu">{</span> <span class="dt">"CLAUDE_CODE_SUBAGENT_EFFORT"</span><span class="fu">:</span> <span class="st">"high"</span> <span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>One agent, for one task:</strong> ask for it, for example “Use <code>max</code> for the strategist”.</p></li>
+<li><p><strong>One agent, always:</strong> add <code>effort: max</code> to its file in <code>.claude/agents/</code>.</p></li>
+<li><p><strong>Your session:</strong> type <code>/effort high</code>.</p></li>
 </ul>
+<p>Without the first setting, 13 of the 22 agents copy the level of your session. The other nine use Sonnet at its default level, <code>medium</code>.</p>
+<p>At the start of each phase, Claude suggests the settings in one line, for example “Strategy: Opus 5.6, <code>high</code>, new session”. You make the change.</p>
 <div class="rec">
-<p><strong>Recommendation.</strong> Type <code>/effort medium</code> for daily work. Type <code>/effort high</code> before you design the strategy, solve the model, or run the final reviews.</p>
+<p><strong>Recommendation.</strong> Use <code>high</code> for your session and for all agents. Ask for <code>max</code> for one agent at a time, when its step decides the paper.</p>
+</div>
+</section>
+<section id="sec-runs" class="level2">
+<h2 class="anchored" data-anchor-id="sec-runs">When is a multi-agent run worth its cost?</h2>
+<p>A multi-agent run starts many agents for one request. Each agent reads the files again, so the cost increases with the number of agents.</p>
+<div id="tbl-runs" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,42,38]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-runs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4. Factors for a multi-agent run
+</figcaption>
+<div aria-describedby="tbl-runs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 42%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Factor</th>
+<th>Start a run</th>
+<th>Use one agent at a time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parts of the task</td>
+<td>Many independent parts, for example 20 papers to check</td>
+<td>Each part needs the result of the part before it</td>
+</tr>
+<tr class="even">
+<td>Opinions</td>
+<td>You need several independent opinions</td>
+<td>One review is sufficient</td>
+</tr>
+<tr class="odd">
+<td>Cost</td>
+<td>The result is worth the estimate</td>
+<td>You are near the limit of your plan</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Before each run, Claude Code shows you the number of agents and an estimated cost. Then you decide. The estimate uses the average cost of earlier agents on your computer, at API prices. A subscription does not charge you for a run, so use the number to compare runs.</p>
+<p>To let small runs start without a question, add an amount in dollars to the same <code>env</code> block, for example <code>"CO_AUTHOR_ASK_ABOVE_USD": "15"</code>.</p>
+<div class="rec">
+<p><strong>Recommendation.</strong> Leave ultracode off, because it starts a multi-agent run for each large task. Ask for a run when you need one, and read the estimate first.</p>
 </div>
 </section>
 <section id="sec-data" class="level2">
@@ -630,7 +731,7 @@ Table&nbsp;3. Effort levels
 <div id="tbl-data" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[26,34,40]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4. Data policy by account, December 2026
+Table&nbsp;5. Data policy by account, December 2026
 </figcaption>
 <div aria-describedby="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -680,7 +781,7 @@ Table&nbsp;4. Data policy by account, December 2026
 <div id="tbl-undo" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[18,38,44]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-undo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5. Methods to undo a change
+Table&nbsp;6. Methods to undo a change
 </figcaption>
 <div aria-describedby="tbl-undo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -728,7 +829,7 @@ Table&nbsp;5. Methods to undo a change
 <div id="tbl-reviews" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[36,46,18]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-reviews-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6. Reviews by stage
+Table&nbsp;7. Reviews by stage
 </figcaption>
 <div aria-describedby="tbl-reviews-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -797,7 +898,7 @@ Table&nbsp;6. Reviews by stage
 <div id="tbl-models" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,54,26]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7. Models, December 2026
+Table&nbsp;8. Models, December 2026
 </figcaption>
 <div aria-describedby="tbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">

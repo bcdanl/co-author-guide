@@ -559,24 +559,29 @@ Table&nbsp;2. Parts that you can change
 <tr class="even">
 <td>The model or effort of an agent</td>
 <td><code>.claude/agents/&lt;name&gt;.md</code>, first lines</td>
-<td><code>model: opus</code> or <code>effort: high</code></td>
+<td><code>model: opus</code> or <code>effort: max</code></td>
 </tr>
 <tr class="odd">
+<td>The settings that Claude suggests for each phase</td>
+<td><code>.claude/policies/token-economy.md</code>, section 2</td>
+<td><code>high</code> for talks</td>
+</tr>
+<tr class="even">
 <td>What an agent examines</td>
 <td>The text of the same file</td>
 <td>Add a check for your field</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>The weights and the gates</td>
 <td><code>.claude/policies/registry.md</code></td>
 <td>Give more weight to data</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Code conventions</td>
 <td><code>.claude/references/coding-standards-&lt;language&gt;.md</code></td>
 <td>Use a different table package</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>What Claude must ask or must not do</td>
 <td><code>.claude/settings.json</code>, permissions</td>
 <td>Add a rule to <code>ask</code> or <code>deny</code></td>

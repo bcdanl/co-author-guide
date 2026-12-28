@@ -592,7 +592,7 @@ Table&nbsp;2. What loads, and when
 <tr class="even">
 <td><code>CLAUDE.md</code> and the core rules</td>
 <td>At the start of each agent</td>
-<td>2,400</td>
+<td>2,500</td>
 </tr>
 <tr class="odd">
 <td>Rules for papers, code, data, or talks</td>
@@ -612,10 +612,12 @@ Table&nbsp;2. What loads, and when
 <p>The largest cost is not in these files. It comes from the number of agents, the length of your paper, and the effort level. To decrease the cost:</p>
 <ol type="1">
 <li>Run only the review that you need. See <a href="./decisions.html#sec-reviews">Decisions</a>.</li>
-<li>Set a lower effort level for daily work. See <a href="./decisions.html#sec-effort">Decisions</a>.</li>
-<li>Type <code>/checkpoint</code> and then <code>/clear</code> between phases.</li>
+<li>Use <code>max</code> for one agent at a time. See <a href="./decisions.html#sec-effort">Decisions</a>.</li>
+<li>Start each phase in a new session. Type <code>/checkpoint</code> first.</li>
+<li>Give an agent one part of the work, for example one section or one group of tables. Each step of a long job sends all its text again. When the text is too long, Claude Code replaces it with a summary, and details are lost.</li>
 <li>Use the scripts for facts. A script uses no agent.</li>
 </ol>
+<p>To see the average cost of each agent on your computer, run <code>python3 scripts/agent_costs.py</code>.</p>
 <p>To measure the files in the first two rows, run <code>python3 scripts/validate_claude_setup.py --budget</code>.</p>
 </section>
 <section id="sec-memory" class="level2">

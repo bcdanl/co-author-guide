@@ -555,11 +555,11 @@ Table&nbsp;2. Session guards
 </section>
 <section id="sec-hooks" class="level2">
 <h2 class="anchored" data-anchor-id="sec-hooks">Hooks</h2>
-<p>A hook is a small script that Claude Code runs automatically. Type <code>/hooks</code> to see the seven hooks.</p>
+<p>A hook is a small script that Claude Code runs automatically. Type <code>/hooks</code> to see the eight hooks.</p>
 <div id="tbl-hooks" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[21,24,33,22]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hooks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3. The seven hooks
+Table&nbsp;3. The eight hooks
 </figcaption>
 <div aria-describedby="tbl-hooks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -597,24 +597,30 @@ Table&nbsp;3. The seven hooks
 <td>The action continues</td>
 </tr>
 <tr class="even">
+<td><code>run-cost</code></td>
+<td>Before a multi-agent run</td>
+<td>Shows the estimated cost and asks you. See <a href="./decisions.html#sec-runs">Decisions</a></td>
+<td>The action continues</td>
+</tr>
+<tr class="odd">
 <td><code>post-edit-lint</code></td>
 <td>After an edit</td>
 <td>Shows format problems in code and LaTeX</td>
 <td>The action continues</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>session-context</code></td>
 <td>At the start of a session</td>
 <td>Gives Claude the state of the project</td>
 <td>The action continues</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pre-compact</code></td>
 <td>Before Claude Code shortens the conversation</td>
 <td>Saves the position in the plan</td>
 <td>The action continues</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>save-session-state</code></td>
 <td>At the end of a session</td>
 <td>Records the end of the session</td>
